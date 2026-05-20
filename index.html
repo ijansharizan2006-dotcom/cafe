@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arisnezy Café 🌿</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5fff5;
+color:#1b4332;
+}
+
+/* NAV */
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 6%;
+background:rgba(255,255,255,0.9);
+backdrop-filter:blur(12px);
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.logo{
+font-weight:700;
+font-size:22px;
+color:#2d6a4f;
+}
+
+nav a{
+margin-left:15px;
+cursor:pointer;
+text-decoration:none;
+color:#1b4332;
+font-size:14px;
+font-weight:500;
+}
+
+/* PAGE SYSTEM */
+.page{
+display:none;
+padding-top:90px;
+min-height:100vh;
+animation:fade 0.5s ease;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(15px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover;
+color:white;
+padding:20px;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.hero span{
+color:#7CFFB2;
+}
+
+.hero p{
+max-width:600px;
+margin-bottom:20px;
+opacity:0.9;
+}
+
+.btn{
+padding:12px 28px;
+background:#2d6a4f;
+color:white;
+border-radius:30px;
+cursor:pointer;
+text-decoration:none;
+}
+
+/* TITLE */
+.title{
+text-align:center;
+margin:40px 0 20px;
+}
+
+.title h2{
+font-size:38px;
+}
+
+/* CATEGORY */
+.category{
+font-size:22px;
+margin:25px 0 10px;
+padding-left:6%;
+color:#2d6a4f;
+font-weight:600;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:15px;
+padding:0 6%;
+}
+
+.card{
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:140px;
+object-fit:cover;
+}
+
+.card .text{
+padding:10px;
+}
+
+.price{
+color:#2d6a4f;
+font-weight:700;
+}
+
+/* ABOUT */
+.about{
+padding:40px 6%;
+text-align:center;
+}
+
+.about img{
+width:100%;
+max-width:420px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* CONTACT (FIXED) */
+.contact-wrap{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+min-height:70vh;
+text-align:center;
+padding:40px 6%;
+}
+
+.contact-box{
+background:white;
+padding:25px 30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:#1b4332;
+color:white;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="logo">Arisnezy Café 🌿</div>
+<div>
+<a onclick="show('home')">Home</a>
+<a onclick="show('menu')">Menu</a>
+<a onclick="show('about')">About</a>
+<a onclick="show('contact')">Contact</a>
+</div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+<div class="hero">
+
+<h1>Arisnezy Café <span>Premium Taste</span></h1>
+
+<p>Fresh food & aesthetic drinks — Zeuss style café website 🌿</p>
+
+<a class="btn" onclick="show('menu')">View Menu</a>
+
+</div>
+
+</div>
+
+<!-- MENU -->
+<div id="menu" class="page">
+
+<div class="title">
+<h2>Our Menu</h2>
+</div>
+
+<!-- WESTERN -->
+<div class="category">🍔 Western Foods</div>
+<div class="grid">
+
+<div class="card"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349"><div class="text"><b>Burger</b><div class="price">RM16</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38"><div class="text"><b>Pizza</b><div class="price">RM18</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d"><div class="text"><b>Pasta</b><div class="price">RM19</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e"><div class="text"><b>Steak</b><div class="price">RM35</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd"><div class="text"><b>Salad</b><div class="price">RM14</div></div></div>
+
+</div>
+
+<!-- LOCAL -->
+<div class="category">🍛 Local Foods</div>
+<div class="grid">
+
+<div class="card"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950"><div class="text"><b>Nasi Lemak</b><div class="price">RM8</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1633945274405-b6c806cdc4f5"><div class="text"><b>Ayam Penyet</b><div class="price">RM12</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d"><div class="text"><b>Nasi Goreng</b><div class="price">RM10</div></div></div>
+
+</div>
+
+<!-- DRINKS -->
+<div class="category">🥤 Drinks</div>
+<div class="grid">
+
+<div class="card"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348"><div class="text"><b>Matcha Latte</b><div class="price">RM12</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7"><div class="text"><b>Strawberry Matcha</b><div class="price">RM16</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"><div class="text"><b>Cappuccino</b><div class="price">RM11</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"><div class="text"><b>Americano</b><div class="price">RM10</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1623065422902-30a2d299bbe4"><div class="text"><b>Chocolate Shake</b><div class="price">RM15</div></div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e"><div class="text"><b>Berry Smoothie</b><div class="price">RM13</div></div></div>
+
+</div>
+
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+
+<div class="about">
+
+<h2>About Arisnezy Café</h2>
+
+<p style="max-width:600px;margin:auto;color:#52796f;">
+Aris Café ialah café aesthetic modern dengan vibe Zeuss style, makanan premium & minuman viral 🌿
+</p>
+
+<img src="https://images.unsplash.com/photo-1559339352-11d035aa65de">
+
+</div>
+
+</div>
+
+<!-- CONTACT (FIXED) -->
+<div id="contact" class="page">
+
+<div class="contact-wrap">
+
+<h2 style="font-size:38px;margin-bottom:20px;">Contact Us 💌</h2>
+
+<div class="contact-box">
+<p>📍 Malaysia</p>
+<p>📞 +60 12-345 6789</p>
+<p>📧 ariscafe@gmail.com</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2026 Arisnezy Café 🌿
+</footer>
+
+<script>
+
+function show(page){
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById(page).classList.add('active');
+
+window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+</script>
+
+</body>
+</html>
